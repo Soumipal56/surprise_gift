@@ -16,22 +16,39 @@ body {
   overflow-x: hidden;
 }
 
+html{
+  scroll-behavior: smooth;
+}
+
 body{
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-@media (min-width: 375px) {
-  .background {
+  .mobile {
     background-color: rgba(52, 0, 2);
+    width: 300px;
+    height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 30px;
+  }
+
+  .background {
+    background-color: white;
     background-size: cover;
     background-position: center;
     height: 100%;
     width: 100%;
   }
 
-  .background .cursor {
+  .mobile .cursor {
     width: 20px;
     height: 20px;
     background: #2696E8;
@@ -56,7 +73,7 @@ body{
      }
    }
 
-   .background .cursor:before{
+   .mobile .cursor:before{
      content: '';
      position: absolute;
      background: #2696E8;
@@ -71,7 +88,7 @@ body{
                  0 0 100px #2696E8;
    }
 
-  .background .container h2 {
+  .mobile .container h2 {
     position: absolute;
     top: 10%;
     left: 10%;
@@ -80,60 +97,226 @@ body{
     font-family: "Valentine";
   }
 
-  .background .container .image {
+  .mobile .container .image {
     position: absolute;
     top: 30%;
-    left: 15%;
+    left: 10%;
     transform: rotateZ(-30deg);
     width: 250px;
     height: 250px;
     z-index: 0;
   }
 
-  .background .container .image-2 {
+  .mobile .container .image-2 {
     position: absolute;
-    top: 30%;
+    top: 15%;
     left: 5%;
     background-image: url("./quote.webp");
     background-size: cover;
     background-position: center;
     transform: scale(0);
-    width: 340px;
-    height: 300px;
+    width: 270px;
+    height: 230px;
   }
 
-  .background .container .image-3 {
+  .mobile .container .image-3 {
     position: absolute;
     top: 55%;
-    left: 5%;
+    left: 10%;
     border-radius: 50%;
     background-image: url("./rose.webp");
     background-size: cover;
     background-position: center;
     transform: scale(0);
-    width: 340px;
-    height: 300px;
+    width: 230px;
+    height: 230px;
   }
 
-  .background .container .image-4 {
+  .mobile .container .image-4 {
     position: absolute;
     top: 56%;
-    left: 5%;
+    left: 10%;
     border-radius: 50%;
     background-image: url("./couple.jpg");
     background-size: cover;
     background-position: center;
     transform: scale(0);
-    width: 340px;
-    height: 300px;
+    width: 230px;
+    height: 230px;
   }
 
-  .background .icon {
+  .mobile .container .icon {
     position: absolute;
     top: 30%;
-    left: 65%;
-    transform: translate(-50%, -50%) rotateZ(25deg);
+    left: 71%;
+    transform: translate(-50%, -50%) rotateZ(15deg);
     font-size: 25px;
     color: #fff;
   }
-}
+
+  .mobile .container .btn{
+    background: linear-gradient(rgb(211, 88, 108), white);
+    width: 130px;
+    height: 40px;
+    position: absolute;
+    top: 90%;
+    left: 30%;
+    border-radius: 50px;
+    white-space: no-wrap;
+    font-family: "Valentine";
+    font-weight: 200;
+    font-size: 20px;
+    z-index: 1;
+  }
+
+  .gallery {
+    --d: 10s;
+    /* duration */
+    display: none;  /* Hide by default */
+    place-items: center; /* Center both horizontally and vertically */
+    width: 220px;
+    margin-left: 220px;
+  }
+
+  .gallery.show {
+    display: grid;
+  }
+  
+  .gallery > img {
+    grid-area: 1/1;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 10px solid #f2f2f2;
+    box-shadow: 0 0 4px #0007;
+    z-index: 2;
+    animation: slide var(--d) infinite, z-order var(--d) infinite steps(1);
+  }
+  
+  .gallery img:last-child {
+    animation-name: slide, z-order-last;
+  }
+  
+  .gallery > img:nth-child(1) {
+    animation-delay: calc(0*var(--d));
+    --r: 16deg;
+  }
+  
+  .gallery > img:nth-child(2) {
+    animation-delay: calc(-0.2*var(--d));
+    --r: -1deg;
+  }
+  
+  .gallery > img:nth-child(3) {
+    animation-delay: calc(-0.4*var(--d));
+    --r: -19deg;
+  }
+  
+  .gallery > img:nth-child(4) {
+    animation-delay: calc(-0.6*var(--d));
+    --r: 6deg;
+  }
+  
+  .gallery > img:nth-child(5) {
+    animation-delay: calc(-0.8*var(--d));
+    --r: -8deg;
+  }
+  
+  @keyframes slide {
+    10% {
+      transform: translateX(120%) rotate(var(--r));
+    }
+    0%, 100%, 20% {
+      transform: translateX(0%) rotate(var(--r));
+    }
+  }
+  
+  @keyframes z-order {
+    10%, 20% {
+      z-index: 1;
+    }
+    80% {
+      z-index: 2;
+    }
+  }
+  
+  @keyframes z-order-last {
+    10%, 20% {
+      z-index: 1;
+    }
+    90% {
+      z-index: 2;
+    }
+  }
+  
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+    background: #f8f6f1;
+    overflow: hidden;
+  }
+  
+  #hedlinecontainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 60px;
+  }
+  
+  #shine {
+    font-size: 60px;
+    font-weight: bold;
+    color: rgba(255, 0, 102, 0.3);
+    z-index: 10;
+    background: -webkit-gradient(linear, left top, right top, from(#222), to(#222), color-stop(0.5, #fff)) 0 0 no-repeat;
+    -webkit-background-size: 150px;
+    -webkit-background-clip: text;
+    -webkit-animation-name: shine;
+    -webkit-animation-duration: 3s; /* Adjust the duration as needed */
+    -webkit-animation-iteration-count: infinite;
+    text-shadow: 0 0px 0px rgba(233, 85, 189, 0.419);
+  
+  }
+  
+  @-webkit-keyframes shine {
+    0%, 10% {
+      background-position: -1000px;
+    }
+    20% {
+      background-position: top left;
+    }
+    90% {
+      background-position: top right;
+    }
+    100% {
+      background-position: 1000px;
+    }
+  }
+  
+  @media only screen and (max-width: 600px) {
+    #shine {
+    font-size: 22px;
+  }
+  #hedlinecontainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  
+    margin-bottom: 60px;
+  }
+  
+  .gallery {
+    --d: 10s;
+    /* duration */
+    display: none; /* Hide on mobile by default too */
+    place-items: center; /* Center both horizontally and vertically */
+    width: 150px;
+    margin-left: 60px;
+  }
+  .gallery.show {
+    display: grid;
+  }
+  }
