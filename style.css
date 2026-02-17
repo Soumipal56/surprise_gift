@@ -1,0 +1,139 @@
+@font-face {
+  font-family: "Valentine";
+  src: url("./Valentine.ttf");
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (min-width: 375px) {
+  .background {
+    background-color: rgba(52, 0, 2);
+    background-size: cover;
+    background-position: center;
+    height: 100%;
+    width: 100%;
+  }
+
+  .background .cursor {
+    width: 20px;
+    height: 20px;
+    background: #2696E8;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    box-shadow: 0 0 20px #2696E8, 
+                0 0 60px #2696E8,
+                0 0 100px #2696E8;
+    animation: colors 5s infinite; 
+    transform: translate(-50%, -50%);      
+    z-index: 2;   
+    display: none;  
+   }
+
+   @keyframes colors {
+     0% {
+       filter: hue-rotate(0deg);
+     }
+     100% {
+       filter: hue-rotate(360deg);
+     }
+   }
+
+   .background .cursor:before{
+     content: '';
+     position: absolute;
+     background: #2696E8;
+     width: 50px;
+     height: 50px;
+     opacity: 0.2;
+     transform: translate(-30%,-30%);
+     border-radius: 50%;
+     pointer-events: none;
+     box-shadow: 0 0 20px #2696E8, 
+                 0 0 60px #2696E8,
+                 0 0 100px #2696E8;
+   }
+
+  .background .container h2 {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    font-size: 35px;
+    color: #fff;
+    font-family: "Valentine";
+  }
+
+  .background .container .image {
+    position: absolute;
+    top: 30%;
+    left: 15%;
+    transform: rotateZ(-30deg);
+    width: 250px;
+    height: 250px;
+    z-index: 0;
+  }
+
+  .background .container .image-2 {
+    position: absolute;
+    top: 30%;
+    left: 5%;
+    background-image: url("./quote.webp");
+    background-size: cover;
+    background-position: center;
+    transform: scale(0);
+    width: 340px;
+    height: 300px;
+  }
+
+  .background .container .image-3 {
+    position: absolute;
+    top: 55%;
+    left: 5%;
+    border-radius: 50%;
+    background-image: url("./rose.webp");
+    background-size: cover;
+    background-position: center;
+    transform: scale(0);
+    width: 340px;
+    height: 300px;
+  }
+
+  .background .container .image-4 {
+    position: absolute;
+    top: 56%;
+    left: 5%;
+    border-radius: 50%;
+    background-image: url("./couple.jpg");
+    background-size: cover;
+    background-position: center;
+    transform: scale(0);
+    width: 340px;
+    height: 300px;
+  }
+
+  .background .icon {
+    position: absolute;
+    top: 30%;
+    left: 65%;
+    transform: translate(-50%, -50%) rotateZ(25deg);
+    font-size: 25px;
+    color: #fff;
+  }
+}
